@@ -1,0 +1,155 @@
+# ============================================================
+# 智能纪要系统 - 模型配置文件
+# 
+# 说明：
+#   本文件包含 DeepSeek LLM 和 讯飞 ASR 的所有配置项。
+#   修改后需重启后端服务生效。
+#   请勿将包含真实密钥的文件提交到版本控制系统。
+#
+# 文档版本: V1.0
+# 更新日期: 2026-02-08
+# ============================================================
+
+
+# ====================
+# DeepSeek 大语言模型配置
+# ====================
+deepseek:
+  # API密钥 (从 https://platform.deepseek.com/api_keys 获取)
+  api_key: "sk-1fd1e14bdc814bb2826e78e4806de247"
+
+  # API基础地址
+  base_url: "https://api.deepseek.com"
+
+  # 模型名称 (deepseek-chat = 非思考模式, deepseek-reasoner = 思考模式)
+  model: "deepseek-chat"
+
+  # --- 生成参数 ---
+
+  # 温度: 控制输出随机性, 0-2
+  # 建议: 纪要生成使用较低值(0.2-0.4)确保输出稳定
+  temperature: 0.3
+
+  # 核采样: 与temperature互补, 0-1
+  # 建议: 不与temperature同时大幅调整
+  top_p: 0.9
+
+  # 最大输出token数: 1-8192
+  # 设为最大值，避免长纪要被截断
+  max_tokens: 8192
+
+  # 频率惩罚: 降低重复内容概率, -2.0~2.0
+  # 正值 = 减少重复, 0.3为轻微去重
+  frequency_penalty: 0.3
+
+  # 存在惩罚: 鼓励谈论新话题, -2.0~2.0
+  presence_penalty: 0.1
+
+  # 是否使用流式输出
+  # true = 逐字返回(改善用户等待体验), false = 等全部生成后一次返回
+  stream: false
+
+  # --- 网络与重试 ---
+
+  # 单次请求超时 (秒)
+  request_timeout: 120
+
+  # 最大重试次数
+  max_retries: 3
+
+  # 重试基础延迟 (秒), 实际延迟 = base_delay * 2^attempt
+  retry_base_delay: 2
+
+
+# ====================
+# 讯飞实时语音转写大模型配置 (WebSocket)
+# ====================
+xfyun_asr:
+  # 应用ID (从讯飞开放平台控制台获取)
+  appid: "0844e04d"
+
+  # API密钥 (从讯飞开放平台 → 实时语音转写大模型服务获取)
+  api_key: "4454ef0da41cd64c8d84bacc2eb615cb"
+
+  # API密钥Secret (鉴权签名用)
+  api_secret: "N2IxNTg3MjJjMDA1NTNiMGI5NWU4ZjY3"
+
+  # WebSocket服务地址 (实时语音转写大模型)
+  ws_url: "wss://office-api-ast-dx.iflyaisol.com/v1/ws"
+
+  # --- 转写参数 ---
+
+  # 语言模式 (大模型版):
+  #   autodialect = 中英+202种方言混合识别
+  #   autominor = 37种语种免切识别
+  lang: "autodialect"
+
+  # 标点过滤: 不传=返回标点, "0"=过滤标点
+  punc: ""
+
+  # 说话人分离: 0=关闭, 2=开启角色分离(盲分模式)
+  role_type: 2
+
+  # 远近场切换: 1=远场, 2=近场
+  # 会议室场景推荐近场(2)
+  vad_mdn: 2
+
+  # 垂直领域 (可选, 留空为通用)
+  # 可选值: court(法律) / edu(教育) / finance(金融) / medical(医疗) / tech(科技) / government(政务)
+  pd: ""
+
+  # --- 音频参数 ---
+
+  # 每帧发送的字节数 (PCM格式)
+  frame_size: 1280
+
+  # 帧间发送间隔 (毫秒)
+  frame_interval: 40
+
+  # --- 网络 ---
+
+  # WebSocket连接超时 (秒)
+  connect_timeout: 10
+
+  # 断连自动重连次数
+  max_reconnect: 1
+
+
+# ====================
+# 音频处理配置
+# ====================
+audio:
+  # 支持上传的音频格式
+  allowed_formats:
+    - "mp3"
+    - "wav"
+    - "webm"
+    - "m4a"
+    - "ogg"
+    - "aac"
+    - "flac"
+
+  # 上传文件大小限制 (MB)
+  max_file_size_mb: 500
+
+  # PCM转换目标参数 (讯飞ASR要求)
+  pcm_sample_rate: 16000    # 采样率 Hz
+  pcm_sample_width: 2       # 采样深度 bytes (2=16bit)
+  pcm_channels: 1           # 声道数 (1=单声道)
+
+
+# ====================
+# 文件存储配置
+# ====================
+storage:
+  # 音频文件存储目录
+  audio_dir: "data/audio"
+
+  # 上传文件临时存储目录
+  upload_dir: "data/uploads"
+
+  # 导出Word文件临时目录
+  export_dir: "data/exports"
+
+  # SQLite数据库文件路径
+  database_path: "data/smart_minutes.db"

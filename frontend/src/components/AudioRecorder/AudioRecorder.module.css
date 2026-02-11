@@ -1,0 +1,90 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 0;
+}
+
+.timer {
+  font-size: 56px;
+  font-weight: 200;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  margin: 24px 0;
+  text-shadow: 0 4px 12px rgba(47, 84, 235, 0.2);
+}
+
+.statusText {
+  color: var(--text-tertiary);
+  margin-bottom: 40px;
+  font-size: 16px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mainBtn {
+  width: 72px;
+  height: 72px;
+  font-size: 28px;
+  box-shadow: 0 8px 24px rgba(47, 84, 235, 0.3);
+  transition: all 0.3s var(--ease-out);
+}
+
+.mainBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 32px rgba(47, 84, 235, 0.4);
+}
+
+.finishBtn {
+  background: #52c41a;
+  border-color: #52c41a;
+  box-shadow: 0 4px 12px rgba(82, 196, 26, 0.3);
+}
+
+.finishBtn:hover {
+  background: #73d13d;
+  border-color: #73d13d;
+  transform: scale(1.05);
+}
+
+.visualizer {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+
+.visualizer.active {
+  opacity: 1;
+}
+
+.wave {
+  width: 6px;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+  animation: wave 1s infinite ease-in-out;
+}
+
+.wave:nth-child(2) {
+  animation-delay: 0.2s;
+  height: 60%;
+  background: #597ef7;
+}
+
+.wave:nth-child(3) {
+  animation-delay: 0.4s;
+  height: 80%;
+  background: #85a5ff;
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}

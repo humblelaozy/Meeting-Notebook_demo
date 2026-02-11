@@ -1,0 +1,32 @@
+# === Web 框架 ===
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+
+# === 数据库 ===
+sqlalchemy>=2.0.0
+aiosqlite>=0.19.0
+
+# === 认证 ===
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+# 固定 bcrypt 版本，避免与 passlib 兼容性问题
+bcrypt==3.2.2
+python-multipart>=0.0.6
+
+# === LLM (DeepSeek, OpenAI 兼容) ===
+openai>=1.0.0
+
+# === 讯飞 ASR WebSocket ===
+websockets>=12.0
+
+# === 音频处理 ===
+pydub>=0.25.1
+
+# === Word 文档导出 ===
+python-docx>=0.8.11
+
+# === 配置文件 ===
+pyyaml>=6.0
+
+# === Markdown → HTML ===
+markdown>=3.5.0
